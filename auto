@@ -1,0 +1,12 @@
+local remote = game:GetService("ReplicatedStorage").RemoteEvents.CollectMoney
+
+_G.AutoCollect = true -- Set ke false untuk berhenti
+
+task.spawn(function()
+    while _G.AutoCollect do
+        for i = 1, 30 do
+            remote:FireServer("Slot" .. i)
+        end
+        task.wait(1) -- Jeda per cycle
+    end
+end)
